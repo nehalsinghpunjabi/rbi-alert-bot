@@ -6,8 +6,8 @@ from email.mime.text import MIMEText
 
 URL = "https://m.rbi.org.in/scripts/bs_circularindexdisplay.aspx"
 
-EMAIL = "nehalsinghpunjabi@gmail.com"
-APP_PASSWORD = "rnusxujzcknfldxm"   # your Gmail app password (no spaces)
+EMAIL = "YOUR@gmail.com"
+APP_PASSWORD = "APP PASSWORD"   # your Gmail app password (no spaces)
 
 last_title = None
 
@@ -75,4 +75,5 @@ print("RBI Circular Monitor Started")
 
 while True:
     check_rbi()
+
     time.sleep(60)

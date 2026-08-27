@@ -1,35 +1,56 @@
 # RBI Circular Alert Bot
 
-This is a Python bot that monitors the Reserve Bank of India (RBI) circular page and sends an email notification whenever a new circular is published.
+> A lightweight Python monitor that watches the Reserve Bank of India circular index and sends an email only when the newest circular changes.
 
-## Features
+**Built with:** Python · Requests · Beautiful Soup · Gmail SMTP · Render-ready worker process
 
-* Checks the RBI circular page automatically
-* Detects newly posted circulars
-* Sends email alerts instantly
-* Runs continuously on a cloud server
+## What it does
 
-## How it works
+1. Reads the RBI's public [circular index](https://m.rbi.org.in/scripts/bs_circularindexdisplay.aspx).
+2. Establishes the latest circular as its baseline when it first starts.
+3. Checks again on a configurable interval and emails an alert when the latest title changes.
+4. Handles temporary network or SMTP failures without stopping the monitor.
 
-1. The script fetches the RBI circular index page.
-2. It reads the most recent circular title.
-3. If a new circular appears, it sends an email alert.
+## Quick start
 
-## Files
+```bash
+git clone https://github.com/nehalsinghpunjabi/rbi-alert-bot.git
+cd rbi-alert-bot
+python -m venv .venv
+```
 
-* `rbi_alert_bot.py` – Main monitoring script
-* `requirements.txt` – Python dependencies
+Activate the environment, then install the dependencies:
 
-## Dependencies
-
-Install required packages with:
-
+```bash
 pip install -r requirements.txt
+```
+
+Set these environment variables in your shell or deployment platform:
+
+```text
+ALERT_EMAIL=your-gmail-address@gmail.com
+GMAIL_APP_PASSWORD=your-16-character-gmail-app-password
+ALERT_RECIPIENT=optional-recipient@example.com
+POLL_SECONDS=60
+```
+
+`ALERT_RECIPIENT` defaults to `ALERT_EMAIL`; `POLL_SECONDS` defaults to 60. Use a Gmail app password—not your normal Gmail password—and never commit credentials.
+
+Run the worker:
+
+```bash
+python rbi_email_bot.py
+```
 
 ## Deployment
 
-This project is deployed on Render as a background worker so it runs 24/7.
+The bot can run as a background worker on Render or another Python host. Configure the same environment variables in the host's secret manager, then use `python rbi_email_bot.py` as the worker command.
 
-## Monitored Page
+## Project structure
 
-https://m.rbi.org.in/scripts/bs_circularindexdisplay.aspx
+- `rbi_email_bot.py` — monitor, change detection and Gmail alert delivery.
+- `requirements.txt` — Python dependencies.
+
+## Scope and limitations
+
+The bot tracks the newest title on RBI's mobile circular-index page. It does not archive circulars, interpret regulations, or guarantee delivery if the source page, email provider, or deployment host is unavailable.

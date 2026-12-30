@@ -1,14 +1,14 @@
 # RBI Circular Alert Bot
 
-> A lightweight Python monitor that watches the Reserve Bank of India circular index and sends an email only when the newest circular changes.
+> A lightweight Python monitor that watches the Reserve Bank of India circular index and sends an email only when new circulars appear.
 
 **Built with:** Python · Requests · Beautiful Soup · Gmail SMTP · Render-ready worker process
 
 ## What it does
 
-1. Reads the RBI's public [circular index](https://m.rbi.org.in/scripts/bs_circularindexdisplay.aspx).
+1. Reads the RBI's public [circular index](https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx).
 2. Establishes the latest circular as its baseline when it first starts.
-3. Checks again on a configurable interval and emails an alert when the latest title changes.
+3. Checks again on a configurable interval and emails an alert listing every circular added since the last check.
 4. Handles temporary network or SMTP failures without stopping the monitor.
 
 ## Quick start
@@ -49,8 +49,9 @@ The bot can run as a background worker on Render or another Python host. Configu
 ## Project structure
 
 - `rbi_email_bot.py` — monitor, change detection and Gmail alert delivery.
+- `test_rbi_email_bot.py` — tests; run them with `python -m unittest`.
 - `requirements.txt` — Python dependencies.
 
 ## Scope and limitations
 
-The bot tracks the newest title on RBI's mobile circular-index page. It does not archive circulars, interpret regulations, or guarantee delivery if the source page, email provider, or deployment host is unavailable.
+The bot tracks the circular IDs on RBI's circular index page. It remembers them only while running, so circulars issued while it is stopped are not reported. If the page layout changes and no circulars can be read, it prints a warning. It does not archive circulars, interpret regulations, or guarantee delivery if the source page, email provider, or deployment host is unavailable.
